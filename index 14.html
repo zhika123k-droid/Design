@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ستۆدیۆی بانگهێشتنامەی شاهانە</title>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=El+Messiri:wght@500;700&family=Great+Vibes&family=Lalezar&family=Mirza:wght@500;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Pacifico&family=Parisienne&family=Playfair+Display:wght@600;700&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Sacramento&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #0f172a;
+    font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* Studio Panel */
+  #studioPanel {
+    width: 100%;
+    max-width: 480px;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 14px;
+    border-bottom: 2px solid #d4af37;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  }
+  .studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .studio-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+  .toggle-panel-btn {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cat-btn {
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+  }
+  .cat-btn.active {
+    background: linear-gradient(135deg, #d4af37, #b45309);
+    color: #0f172a;
+    border-color: #fde68a;
+  }
+  #designList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #0f172a;
+    border-radius: 8px;
+    border: 1px solid #334155;
+  }
+  .design-chip {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #64748b;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .design-chip.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    font-weight: 700;
+  }
+  .del-chip {
+    color: #fca5a5;
+    font-weight: bold;
+    padding: 0 3px;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .s-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+    border: none;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-gold { background: #eab308; color: #0f172a; }
+  .btn-blue { background: #0284c7; color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-dark { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+  .btn-red { background: #dc2626; color: #fff; }
+
+  #addDesignBox, #settingsBox {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    display: none;
+  }
+  .s-label {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin: 6px 0 3px;
+  }
+  .s-input, .s-textarea, .s-select {
+    width: 100%;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .s-textarea { min-height: 70px; direction: ltr; font-family: monospace; font-size: 11px; }
+
+  /* Floating Text Toolbar */
+  #fontToolbar {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.96);
+    border: 1.5px solid #d4af37;
+    border-radius: 12px;
+    padding: 5px 6px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    z-index: 9999;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    max-width: 96vw;
+  }
+  #dragToolbarHandle {
+    color: #fbbf24;
+    font-size: 15px;
+    padding: 4px 5px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .tb-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    padding: 4px 4px;
+    font-size: 11px;
+    max-width: 92px;
+    font-family: inherit;
+  }
+  .tb-color {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .tb-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    min-width: 24px;
+    height: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .tb-btn:active { background: #d4af37; color: #0f172a; }
+
+  /* Invitation Container */
+  #invitationRoot {
+    width: 100%;
+    max-width: 480px;
+    background: #fdfbf7;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Pages Layout - Exact 9:16 Separation so nothing overlaps */
+  .inv-page {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    position: relative;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 2px dashed rgba(212, 175, 55, 0.35);
+  }
+  body.client-mode .inv-page { border-bottom: none; }
+
+  /* Page 0: Cover / Door */
+  #pageCover {
+    background-image: url('https://files.catbox.moe/5uonr4.jpeg');
+    z-index: 20;
+  }
+  .door-halves {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+    z-index: 30;
+  }
+  .door-half {
+    width: 50%;
+    height: 100%;
+    background-image: url('https://files.catbox.moe/5uonr4.jpeg');
+    background-size: 200% 100%;
+    transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .door-right { background-position: right center; }
+  .door-left { background-position: left center; }
+
+  body.client-mode #pageCover {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    aspect-ratio: auto;
+    cursor: pointer;
+    transition: opacity 0.6s ease 1.1s, visibility 0.6s ease 1.1s;
+  }
+  body.client-mode #pageCover.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body.client-mode #pageCover.opened .door-right { transform: translateX(100%); }
+  body.client-mode #pageCover.opened .door-left { transform: translateX(-100%); }
+
+  .open-hint-badge {
+    position: absolute;
+    bottom: 11%;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fde68a;
+    border: 1.5px solid #d4af37;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    animation: pulseBadge 2s infinite;
+  }
+  @keyframes pulseBadge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* Editable Elements */
+  .editable-el {
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    transition: box-shadow 0.15s;
+    padding: 2px 6px;
+    border-radius: 4px;
+    user-select: text;
+  }
+  body:not(.client-mode) .editable-el:hover {
+    box-shadow: 0 0 0 1.5px rgba(212, 175, 55, 0.7);
+  }
+  body:not(.client-mode) .editable-el.selected-el {
+    box-shadow: 0 0 0 2px #eab308, 0 0 12px rgba(234, 179, 8, 0.4);
+  }
+
+  /* Page 1: Welcome & Countdown */
+  #page1 { background-image: url('https://files.catbox.moe/uvuipk.jpeg'); }
+  .p1-content {
+    width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6%;
+  }
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+  .invite-lead {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+  .grad-name {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e3a8a;
+    text-shadow: 0 1px 2px rgba(212,175,55,0.4);
+  }
+  .event-date-line {
+    font-size: 13px;
+    font-weight: 700;
+    color: #92400e;
+    background: rgba(254, 243, 199, 0.75);
+    border: 1px solid #d4af37;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* Countdown Boxes */
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 92%;
+    margin-top: 8px;
+  }
+  .cd-box {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #d4af37;
+    border-radius: 12px;
+    padding: 8px 4px;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cd-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e3a8a;
+    line-height: 1.2;
+  }
+  .cd-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: #92400e;
+    margin-top: 2px;
+  }
+
+  /* Page 2: Calendar */
+  #page2 { background-image: url('https://files.catbox.moe/rhnsfs.jpeg'); }
+  .cal-card {
+    width: 80%;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1.5px solid #d4af37;
+    border-radius: 16px;
+    padding: 14px 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+  .cal-month {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+  .cal-weekdays, .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    font-size: 11px;
+  }
+  .cal-weekdays span {
+    font-weight: 800;
+    color: #92400e;
+    padding-bottom: 4px;
+  }
+  .cal-days span {
+    padding: 5px 0;
+    border-radius: 50%;
+    font-weight: 600;
+    color: #1e293b;
+    position: relative;
+  }
+  .cal-days span.highlight-day {
+    background: #dbeafe;
+    border: 1.5px solid #1d4ed8;
+    color: #1e3a8a;
+    font-weight: 800;
+  }
+  .cal-days span.highlight-day::after {
+    content: '💙';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+  }
+
+  /* Page 3: Map & Venue */
+  #page3 { background-image: url('https://files.catbox.moe/nxj2gd.jpeg'); }
+  .venue-card {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .map-photo-frame {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    border: 3px solid #d4af37;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .map-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .map-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1.5px solid #d4af37;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+  }
+
+  /* Page 4: Poem */
+  #page4 { background-image: url('https://files.catbox.moe/ebrac5.jpeg'); }
+  .poem-card {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .poem-text {
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    line-height: 2;
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+
+  /* Page 5: RSVP */
+  #page5 { background-image: url('https://files.catbox.moe/d4kiru.jpeg'); }
+  .rsvp-card {
+    width: 82%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #d4af37;
+    border-radius: 16px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+  .rsvp-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: right;
+  }
+  .rsvp-submit {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Music Button */
+  #musicToggleBtn {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.88);
+    color: #fbbf24;
+    border: 1.5px solid #d4af37;
+    font-size: 18px;
+    z-index: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+
+  body.client-mode #studioPanel,
+  body.client-mode #fontToolbar {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- Studio Top Panel -->
+<div id="studioPanel">
+  <div class="studio-header">
+    <span class="studio-title">✨ ستۆدیۆی دیزاینی بانگهێشتنامە</span>
+    <button class="toggle-panel-btn" onclick="togglePanelBody()">شێوە/شاردنەوە ▾</button>
+  </div>
+
+  <div id="panelBody">
+    <!-- 4 Categories -->
+    <div class="cat-grid">
+      <button class="cat-btn active" data-cat="grad" onclick="selectCategory('grad')">🎓 دەرچوون</button>
+      <button class="cat-btn" data-cat="henna" onclick="selectCategory('henna')">🌿 خەنەبەندان</button>
+      <button class="cat-btn" data-cat="wedding" onclick="selectCategory('wedding')">💍 ژن هێنان</button>
+      <button class="cat-btn" data-cat="birthday" onclick="selectCategory('birthday')">🎂 لەدایکبوون</button>
+    </div>
+
+    <!-- Saved Designs List -->
+    <div id="designList"></div>
+
+    <!-- Main Actions -->
+    <div class="action-row">
+      <button class="s-btn btn-gold" onclick="toggleBox('addDesignBox')">➕ دیزاینی نوێ</button>
+      <button class="s-btn btn-dark" onclick="addFreeText()">✏️ زیادکردنی نووسین</button>
+      <button class="s-btn btn-dark" onclick="toggleBox('settingsBox')">⚙️ وێنە و کات</button>
+    </div>
+
+    <div class="action-row" style="grid-template-columns: 1fr 1fr;">
+      <button class="s-btn btn-green" onclick="copyClientCode()">📋 کۆپیکردنی کۆدی کڕیار</button>
+      <button class="s-btn btn-blue" onclick="downloadFullStudio()">💾 دابەزاندنی index.html</button>
+    </div>
+
+    <!-- Add New Design Box (1 Code Field) -->
+    <div id="addDesignBox">
+      <label class="s-label">بەشەکە هەڵبژێرە:</label>
+      <select id="newDesignCat" class="s-select">
+        <option value="grad">🎓 دەرچوون</option>
+        <option value="henna">🌿 خەنەبەندان</option>
+        <option value="wedding">💍 ژن هێنان</option>
+        <option value="birthday">🎂 لەدایکبوون</option>
+      </select>
+      <label class="s-label">ناوی دیزاینەکە (بۆ نموونە: خەنەبەندان ١):</label>
+      <input type="text" id="newDesignName" class="s-input" placeholder="ناوی دیزاین بنووسە...">
+      <label class="s-label">کۆدی HTMLـی تەواوی دیزاینەکە لێرە دابنێ:</label>
+      <textarea id="newDesignCode" class="s-textarea" placeholder="کۆدی دیزاینەکە لێرە پەیست بکە..."></textarea>
+      <button class="s-btn btn-gold" style="width:100%; margin-top:8px;" onclick="saveNewDesign()">💾 پاشەکەوتکردنی دیزاین</button>
+    </div>
+
+    <!-- Settings Box (Images, Date, Map, WhatsApp, Music) -->
+    <div id="settingsBox">
+      <label class="s-label">بەروار و کاتی ئاهەنگ (بۆ کاتژمێرە جوڵاوەکە):</label>
+      <input type="datetime-local" id="eventDateInput" class="s-input" value="2026-06-28T16:00" onchange="updateEventDate()">
+
+      <label class="s-label">ڕۆژی ناو ڕۆژژمێر (١ تا ٣١):</label>
+      <input type="number" id="calDayInput" class="s-input" value="28" min="1" max="31" onchange="updateCalDay()">
+
+      <label class="s-label">لینکی وێنەی بەرگ (پەڕەی یەکەم / دەرگا):</label>
+      <input type="text" id="imgCoverInput" class="s-input" value="https://files.catbox.moe/5uonr4.jpeg" onchange="updateBg('pageCover', this.value)">
+
+      <label class="s-label">لینکی وێنەی پەڕەی ٢ (بەخێرهاتن و کاتژمێر):</label>
+      <input type="text" id="imgP1Input" class="s-input" value="https://files.catbox.moe/uvuipk.jpeg" onchange="updateBg('page1', this.value)">
+
+      <label class="s-label">لینکی وێنەی پەڕەی ٣ (ڕۆژژمێر):</label>
+      <input type="text" id="imgP2Input" class="s-input" value="https://files.catbox.moe/rhnsfs.jpeg" onchange="updateBg('page2', this.value)">
+
+      <label class="s-label">لینکی وێنەی پەڕەی ٤ (نەخشە):</label>
+      <input type="text" id="imgP3Input" class="s-input" value="https://files.catbox.moe/nxj2gd.jpeg" onchange="updateBg('page3', this.value)">
+
+      <label class="s-label">لینکی وێنەی ناو بازنەی نەخشەکە:</label>
+      <input type="text" id="mapPhotoInput" class="s-input" value="https://files.catbox.moe/nxj2gd.jpeg" onchange="document.getElementById('mapPhotoImg').src=this.value">
+
+      <label class="s-label">لینکی شوێن لە Google Maps:</label>
+      <input type="text" id="mapLinkInput" class="s-input" value="https://maps.google.com" onchange="document.getElementById('mapAnchor').href=this.value">
+
+      <label class="s-label">لینکی وێنەی پەڕەی ٥ (شیعر):</label>
+      <input type="text" id="imgP4Input" class="s-input" value="https://files.catbox.moe/ebrac5.jpeg" onchange="updateBg('page4', this.value)">
+
+      <label class="s-label">لینکی وێنەی پەڕەی ٦ (پشتڕاستکردنەوە):</label>
+      <input type="text" id="imgP5Input" class="s-input" value="https://files.catbox.moe/d4kiru.jpeg" onchange="updateBg('page5', this.value)">
+
+      <label class="s-label">ژمارەی واتساپ (بۆ نموونە 9647701234567):</label>
+      <input type="text" id="waPhoneInput" class="s-input" value="9647700000000">
+
+      <label class="s-label">لینکی موزیک (MP3):</label>
+      <input type="text" id="musicUrlInput" class="s-input" placeholder="لینکی MP3 دابنێ..." onchange="document.getElementById('bgAudio').src=this.value">
+    </div>
+  </div>
+</div>
+
+<!-- Draggable Floating Text Toolbar -->
+<div id="fontToolbar">
+  <span id="dragToolbarHandle" title="ڕاکێشانی شریت">⠿</span>
+  <select id="tbFontSelect" class="tb-select" onchange="applyFont(this.value)">
+    <option value="'Noto Kufi Arabic', sans-serif">Noto Kufi</option>
+    <option value="'Amiri', serif">Amiri شاهانە</option>
+    <option value="'Aref Ruqaa', serif">ڕوقعه</option>
+    <option value="'Cairo', sans-serif">Cairo</option>
+    <option value="'Tajawal', sans-serif">Tajawal</option>
+    <option value="'Vazirmatn', sans-serif">Vazirmatn</option>
+    <option value="'Readex Pro', sans-serif">Readex Pro</option>
+    <option value="'Changa', sans-serif">Changa</option>
+    <option value="'El Messiri', sans-serif">El Messiri</option>
+    <option value="'Lalezar', cursive">Lalezar</option>
+    <option value="'Reem Kufi', sans-serif">Reem Kufi</option>
+    <option value="'Rakkas', serif">Rakkas</option>
+    <option value="'Mirza', serif">Mirza</option>
+    <option value="'Scheherazade New', serif">نەسخ</option>
+    <option value="'Noto Naskh Arabic', serif">Noto Naskh</option>
+    <option value="'Great Vibes', cursive">Great Vibes</option>
+    <option value="'Alex Brush', cursive">Alex Brush</option>
+    <option value="'Allura', cursive">Allura</option>
+    <option value="'Parisienne', cursive">Parisienne</option>
+    <option value="'Dancing Script', cursive">Dancing Script</option>
+    <option value="'Sacramento', cursive">Sacramento</option>
+    <option value="'Pacifico', cursive">Pacifico</option>
+    <option value="'Cinzel', serif">Cinzel</option>
+    <option value="'Playfair Display', serif">Playfair</option>
+  </select>
+  <input type="color" id="tbColorInput" class="tb-color" value="#1e3a8a" oninput="applyColor(this.value)">
+  <button class="tb-btn" onclick="changeSize(-1)">A-</button>
+  <button class="tb-btn" onclick="changeSize(1)">A+</button>
+  <button class="tb-btn" onclick="moveEl(0, -4)">⬆</button>
+  <button class="tb-btn" onclick="moveEl(0, 4)">⬇</button>
+  <button class="tb-btn" onclick="moveEl(-4, 0)">⬅</button>
+  <button class="tb-btn" onclick="moveEl(4, 0)">➡</button>
+  <button class="tb-btn" style="color:#fca5a5;" onclick="deleteSelectedText()" title="سڕینەوە">🗑</button>
+  <button class="tb-btn" onclick="closeToolbar()">✖</button>
+</div>
+
+<!-- Main Invitation Container -->
+<div id="invitationRoot">
+
+  <!-- Page 0: Separate Cover / Door Page -->
+  <div id="pageCover" class="inv-page" onclick="openCoverDoor()">
+    <div class="door-halves" id="doorHalves">
+      <div class="door-half door-right"></div>
+      <div class="door-half door-left"></div>
+    </div>
+    <div style="z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 82%;">
+      <div class="editable-el" contenteditable="true" style="font-family:'Amiri',serif; font-size:28px; font-weight:700; color:#1e3a8a; text-shadow:0 1px 4px rgba(255,255,255,0.9);">ئاهەنگی دەرچوونی لانە</div>
+      <div class="editable-el" contenteditable="true" style="font-size:14px; font-weight:700; color:#92400e; background:rgba(255,255,255,0.8); padding:4px 14px; border-radius:20px;">بەخێربێن بۆ ئاهەنگەکەمان</div>
+    </div>
+    <div class="open-hint-badge" id="openHintBadge">پەنجە بنێ بۆ کردنەوەی بانگهێشتنامەکە ✨</div>
+  </div>
+
+  <!-- Page 1: Welcome & Countdown -->
+  <div id="page1" class="inv-page">
+    <div class="p1-content">
+      <div class="editable-el bismillah" contenteditable="true">بە ناوی خوای گەورە و میهرەبان</div>
+      <div class="editable-el invite-lead" contenteditable="true">بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ ئامادەبوون لە ئاهەنگی دەرچوونی</div>
+      <div class="editable-el grad-name" contenteditable="true">لانە</div>
+      <div class="editable-el event-date-line" contenteditable="true">ڕۆژی یەکشەممە • ٢٠٢٦/٦/٢٨ • کاتژمێر ٤:٠٠ی ئێوارە</div>
+
+      <div class="countdown-grid">
+        <div class="cd-box">
+          <span id="cdDays" class="editable-el cd-num" contenteditable="true">00</span>
+          <span class="editable-el cd-lbl" contenteditable="true">ڕۆژ</span>
+        </div>
+        <div class="cd-box">
+          <span id="cdHours" class="editable-el cd-num" contenteditable="true">00</span>
+          <span class="editable-el cd-lbl" contenteditable="true">کاتژمێر</span>
+        </div>
+        <div class="cd-box">
+          <span id="cdMins" class="editable-el cd-num" contenteditable="true">00</span>
+          <span class="editable-el cd-lbl" contenteditable="true">خولەک</span>
+        </div>
+        <div class="cd-box">
+          <span id="cdSecs" class="editable-el cd-num" contenteditable="true">00</span>
+          <span class="editable-el cd-lbl" contenteditable="true">چرکە</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Calendar -->
+  <div id="page2" class="inv-page">
+    <div class="cal-card">
+      <div class="editable-el cal-month" contenteditable="true">حوزەیرانی ٢٠٢٦</div>
+      <div class="cal-weekdays">
+        <span>شەممە</span><span>یەک</span><span>دوو</span><span>سێ</span><span>چوار</span><span>پێنج</span><span>هەینی</span>
+      </div>
+      <div class="cal-days" id="calDaysGrid"></div>
+      <div class="editable-el" contenteditable="true" style="margin-top:10px; font-size:12px; font-weight:700; color:#1e3a8a;">ئامادەبوونتان مایەی خۆشحاڵیمانە</div>
+    </div>
+  </div>
+
+  <!-- Page 3: Location & Map -->
+  <div id="page3" class="inv-page">
+    <div class="venue-card">
+      <div class="editable-el" contenteditable="true" style="font-family:'Amiri',serif; font-size:24px; font-weight:700; color:#1e3a8a;">ناونیشانی ئاهەنگ</div>
+      <div class="map-photo-frame">
+        <img id="mapPhotoImg" src="https://files.catbox.moe/nxj2gd.jpeg" alt="شوێن">
+      </div>
+      <div class="editable-el" contenteditable="true" style="font-size:14px; font-weight:700; color:#1e293b; line-height:1.7;">سلێمانی • هۆڵی شاهانە<br>کاتژمێر ٤:٠٠ی ئێوارە</div>
+      <a id="mapAnchor" class="map-btn" href="https://maps.google.com" target="_blank">📍 بینینی شوێن لەسەر نەخشە</a>
+    </div>
+  </div>
+
+  <!-- Page 4: Poem -->
+  <div id="page4" class="inv-page">
+    <div class="poem-card">
+      <div class="editable-el poem-text" contenteditable="true">
+        ئەمڕۆ ڕۆژی شادی و سەرکەوتنە<br>
+        بەرهەمی ماندووبوون و خوێندنە<br>
+        بە هاتنتان ئاهەنگەکەمان دەڕازێتەوە<br>
+        خۆشیمان دوو هێندە دەبێتەوە
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5: RSVP -->
+  <div id="page5" class="inv-page">
+    <div class="rsvp-card">
+      <div class="editable-el" contenteditable="true" style="font-family:'Amiri',serif; font-size:22px; font-weight:700; color:#1e3a8a;">پشتڕاستکردنەوەی ئامادەبوون</div>
+      <div class="editable-el" contenteditable="true" style="font-size:12px; color:#475569;">تکایە ناوی خۆت بنووسە بۆ ئاگادارکردنەوەمان</div>
+      <input type="text" id="guestNameInput" class="rsvp-input" placeholder="ناوی میوان...">
+      <input type="number" id="guestCountInput" class="rsvp-input" placeholder="ژمارەی میوانەکان (بۆ نموونە: ٢)" min="1">
+      <button class="rsvp-submit" onclick="sendWhatsAppRSVP()">ناردن لە ڕێگەی واتساپ 💬</button>
+    </div>
+  </div>
+
+</div>
+
+<audio id="bgAudio" loop></audio>
+<button id="musicToggleBtn" onclick="toggleMusic()">🎵</button>
+
+<!-- Embedded Saved Designs Store -->
+<script id="savedDesignsData" type="application/json">
+{
+  "grad": [],
+  "henna": [],
+  "wedding": [],
+  "birthday": []
+}
+</script>
+
+<script>
+  let currentCategory = 'grad';
+  let selectedEl = null;
+  let targetEventTime = new Date('2026-06-28T16:00:00').getTime();
+
+  function getDesignsStore() {
+    try {
+      return JSON.parse(document.getElementById('savedDesignsData').textContent);
+    } catch (e) {
+      return { grad: [], henna: [], wedding: [], birthday: [] };
+    }
+  }
+
+  function setDesignsStore(data) {
+    document.getElementById('savedDesignsData').textContent = JSON.stringify(data, null, 2);
+  }
+
+  function togglePanelBody() {
+    const body = document.getElementById('panelBody');
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function toggleBox(id) {
+    const boxes = ['addDesignBox', 'settingsBox'];
+    boxes.forEach(b => {
+      const el = document.getElementById(b);
+      if (b === id) {
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  function selectCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.cat === cat);
+    });
+    document.getElementById('newDesignCat').value = cat;
+    renderDesignList();
+  }
+
+  function renderDesignList() {
+    const store = getDesignsStore();
+    const list = document.getElementById('designList');
+    const items = store[currentCategory] || [];
+    list.innerHTML = '';
+
+    const defaultBtn = document.createElement('button');
+    defaultBtn.className = 'design-chip active';
+    defaultBtn.textContent = '✨ دیزاینی سەرەکی';
+    defaultBtn.onclick = () => location.reload();
+    list.appendChild(defaultBtn);
+
+    if (items.length === 0) {
+      const hint = document.createElement('span');
+      hint.style.cssText = 'font-size:11px; color:#94a3b8; align-self:center; margin-right:6px;';
+      hint.textContent = '(هیچ دیزاینێکی تر زیاد نەکراوە)';
+      list.appendChild(hint);
+      return;
+    }
+
+    items.forEach((item, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'design-chip';
+      chip.innerHTML = `<span>${item.name}</span><span class="del-chip" onclick="deleteDesign(event, ${idx})">✖</span>`;
+      chip.onclick = () => applySavedDesign(idx);
+      list.appendChild(chip);
+    });
+  }
+
+  function saveNewDesign() {
+    const cat = document.getElementById('newDesignCat').value;
+    const name = document.getElementById('newDesignName').value.trim();
+    const code = document.getElementById('newDesignCode').value.trim();
+    if (!name || !code) {
+      alert('تکایە ناوی دیزاینەکە و کۆدەکە دابنێ!');
+      return;
+    }
+    const store = getDesignsStore();
+    if (!store[cat]) store[cat] = [];
+    store[cat].push({ name, code });
+    setDesignsStore(store);
+    document.getElementById('newDesignName').value = '';
+    document.getElementById('newDesignCode').value = '';
+    toggleBox('addDesignBox');
+    selectCategory(cat);
+    alert('دیزاینەکە زیاد کرا! بۆ ئەوەی هەمیشە لەناو فایلەکەدا بمێنێتەوە، دوگمەی «💾 دابەزاندنی index.html» دابگرە.');
+  }
+
+  function deleteDesign(e, idx) {
+    e.stopPropagation();
+    if (!confirm('دڵنیایت لە سڕینەوەی ئەم دیزاینە؟')) return;
+    const store = getDesignsStore();
+    store[currentCategory].splice(idx, 1);
+    setDesignsStore(store);
+    renderDesignList();
+  }
+
+  function applySavedDesign(idx) {
+    const store = getDesignsStore();
+    const item = store[currentCategory][idx];
+    if (!item) return;
+    const root = document.getElementById('invitationRoot');
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(item.code, 'text/html');
+    const newRoot = doc.getElementById('invitationRoot');
+    if (newRoot) {
+      root.innerHTML = newRoot.innerHTML;
+    } else {
+      root.innerHTML = doc.body.innerHTML;
+    }
+    bindAllEditables();
+    renderCalendar(parseInt(document.getElementById('calDayInput').value) || 28);
+  }
+
+  /* Bind Editable Elements cleanly without accidental drag */
+  function bindAllEditables() {
+    document.querySelectorAll('.editable-el').forEach(el => {
+      el.onclick = (e) => {
+        e.stopPropagation();
+        selectEditable(el);
+      };
+    });
+  }
+
+  function selectEditable(el) {
+    if (document.body.classList.contains('client-mode')) return;
+    if (selectedEl) selectedEl.classList.remove('selected-el');
+    selectedEl = el;
+    selectedEl.classList.add('selected-el');
+    const tb = document.getElementById('fontToolbar');
+    tb.style.display = 'flex';
+  }
+
+  function closeToolbar() {
+    document.getElementById('fontToolbar').style.display = 'none';
+    if (selectedEl) {
+      selectedEl.classList.remove('selected-el');
+      selectedEl = null;
+    }
+  }
+
+  function applyFont(fontVal) {
+    if (selectedEl) selectedEl.style.fontFamily = fontVal;
+  }
+
+  function applyColor(colorVal) {
+    if (selectedEl) selectedEl.style.color = colorVal;
+  }
+
+  function changeSize(delta) {
+    if (!selectedEl) return;
+    const cur = parseFloat(window.getComputedStyle(selectedEl).fontSize) || 16;
+    selectedEl.style.fontSize = Math.max(8, cur + delta) + 'px';
+  }
+
+  function moveEl(dx, dy) {
+    if (!selectedEl) return;
+    const curX = parseFloat(selectedEl.dataset.tx || 0) + dx;
+    const curY = parseFloat(selectedEl.dataset.ty || 0) + dy;
+    selectedEl.dataset.tx = curX;
+    selectedEl.dataset.ty = curY;
+    selectedEl.style.transform = `translate(${curX}px, ${curY}px)`;
+  }
+
+  function addFreeText() {
+    const targetPage = document.getElementById('page1') || document.querySelector('.inv-page');
+    if (!targetPage) return;
+    const div = document.createElement('div');
+    div.className = 'editable-el';
+    div.contentEditable = 'true';
+    div.textContent = 'نووسینی نوێ لێرە بنووسە';
+    div.style.cssText = 'position:absolute; top:20%; left:50%; transform:translateX(-50%); font-size:18px; font-weight:700; color:#1e3a8a; z-index:40;';
+    targetPage.appendChild(div);
+    bindAllEditables();
+    selectEditable(div);
+  }
+
+  function deleteSelectedText() {
+    if (!selectedEl) return;
+    if (confirm('ئەم نووسینە بسڕێتەوە؟')) {
+      selectedEl.remove();
+      closeToolbar();
+    }
+  }
+
+  /* Make Font Toolbar itself freely draggable */
+  (function initToolbarDrag() {
+    const tb = document.getElementById('fontToolbar');
+    const handle = document.getElementById('dragToolbarHandle');
+    let isDragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
+
+    handle.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      const rect = tb.getBoundingClientRect();
+      tb.style.transform = 'none';
+      tb.style.left = rect.left + 'px';
+      tb.style.top = rect.top + 'px';
+      startX = e.clientX;
+      startY = e.clientY;
+      initLeft = rect.left;
+      initTop = rect.top;
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      tb.style.left = (initLeft + (e.clientX - startX)) + 'px';
+      tb.style.top = (initTop + (e.clientY - startY)) + 'px';
+    });
+
+    handle.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+  })();
+
+  /* Cover Door Open */
+  function openCoverDoor() {
+    if (!document.body.classList.contains('client-mode')) return;
+    const cover = document.getElementById('pageCover');
+    const halves = document.getElementById('doorHalves');
+    halves.style.display = 'flex';
+    setTimeout(() => cover.classList.add('opened'), 30);
+    const audio = document.getElementById('bgAudio');
+    if (audio && audio.src) audio.play().catch(() => {});
+  }
+
+  /* Settings Helpers */
+  function updateBg(pageId, url) {
+    const el = document.getElementById(pageId);
+    if (el && url) {
+      el.style.backgroundImage = `url('${url}')`;
+      if (pageId === 'pageCover') {
+        document.querySelectorAll('.door-half').forEach(h => h.style.backgroundImage = `url('${url}')`);
+      }
+    }
+  }
+
+  function updateEventDate() {
+    const val = document.getElementById('eventDateInput').value;
+    if (val) targetEventTime = new Date(val).getTime();
+  }
+
+  function updateCalDay() {
+    const d = parseInt(document.getElementById('calDayInput').value) || 28;
+    renderCalendar(d);
+  }
+
+  function renderCalendar(highlightDay) {
+    const grid = document.getElementById('calDaysGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    for (let i = 1; i <= 30; i++) {
+      const sp = document.createElement('span');
+      sp.textContent = i;
+      if (i === highlightDay) sp.className = 'highlight-day';
+      grid.appendChild(sp);
+    }
+  }
+
+  function startCountdown() {
+    setInterval(() => {
+      const now = Date.now();
+      const diff = Math.max(0, targetEventTime - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const elD = document.getElementById('cdDays');
+      const elH = document.getElementById('cdHours');
+      const elM = document.getElementById('cdMins');
+      const elS = document.getElementById('cdSecs');
+      if (elD) elD.textContent = String(d).padStart(2, '0');
+      if (elH) elH.textContent = String(h).padStart(2, '0');
+      if (elM) elM.textContent = String(m).padStart(2, '0');
+      if (elS) elS.textContent = String(s).padStart(2, '0');
+    }, 1000);
+  }
+
+  function sendWhatsAppRSVP() {
+    const name = document.getElementById('guestNameInput').value.trim();
+    const count = document.getElementById('guestCountInput').value.trim() || '1';
+    const phone = document.getElementById('waPhoneInput').value.trim() || '9647700000000';
+    if (!name) {
+      alert('تکایە ناوی خۆت بنووسە!');
+      return;
+    }
+    const msg = encodeURIComponent(`سڵاو، من (${name}) پشتڕاستی دەکەمەوە کە ئامادە دەبم لە ئاهەنگەکەتان. ژمارەی میوان: ${count}`);
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  }
+
+  function toggleMusic() {
+    const audio = document.getElementById('bgAudio');
+    if (!audio || !audio.src) {
+      alert('تکایە سەرەتا لینکی موزیک (MP3) لە بەشی ڕێکخستنەکان دابنێ.');
+      return;
+    }
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+
+  /* Export Client HTML Code */
+  function copyClientCode() {
+    closeToolbar();
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('body').classList.add('client-mode');
+    clone.querySelectorAll('.editable-el').forEach(el => el.removeAttribute('contenteditable'));
+    const panel = clone.querySelector('#studioPanel');
+    if (panel) panel.remove();
+    const tb = clone.querySelector('#fontToolbar');
+    if (tb) tb.remove();
+    const htmlOut = '<!DOCTYPE html>
+' + clone.outerHTML;
+    navigator.clipboard.writeText(htmlOut).then(() => {
+      alert('✅ کۆدی ئامادەی کڕیار بە سەرکەوتوویی کۆپی کرا!');
+    }).catch(() => {
+      prompt('کۆدەکە لە خوارەوە کۆپی بکە:', htmlOut);
+    });
+  }
+
+  /* Download Full Studio index.html with all saved designs inside */
+  function downloadFullStudio() {
+    closeToolbar();
+    const htmlOut = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  /* Init */
+  renderDesignList();
+  renderCalendar(28);
+  bindAllEditables();
+  startCountdown();
+</script>
+</body>
+</html>
